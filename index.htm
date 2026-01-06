@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button {
+            height: 21px;
+        }
+        .nese {
+            text-align: center;
+            padding: 0 10px;
+            border: 1px solid black;
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text" name="" id="t1">
+    <button onclick="deyis()">
+        <=>
+    </button>
+    <input type="text" name="" id="t2">
+    <br>
+    <br>
+    <br>
+    <input type="number" name="" id="n1">
+    <input type="number" name="" id="n2">
+    <input type="number" name="" id="n3">
+    <button onclick="ok()"></button>
+    <p id="cem1">Cemi:</p>
+    <p id="ortalama">Ortas:</p>
+    <p id="hasil1">Hasil:</p>
+    <br>
+    <br>
+    <br>
+    <input type="number" placeholder="eni" name="" id="en">
+    <input type="number" placeholder="uzunluq" name="" id="uz">
+    <button onclick="hesabla()">Hesabla</button>
+    <p id="p">Perimetri:</p>
+    <p id="s">Sahesi:</p>
+    <br>
+    <br>
+    <br>
+    <input type="number" name="" id="ilk">
+    <select name="" id="op">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+    <input type="number" name="" id="son">
+    <button onclick="hesab()">Hesabla</button>
+    <p id="cavab">Cavab:</p>
+    <br>
+    <br>
+    <br>
+    <input type="text" placeholder="Adiniz" id="ad1">
+    <input type="text" placeholder="Soyadiniz" id="so1">
+    <input type="text" placeholder="Ixtisasiniz" id="ix1">
+    <input type="text" placeholder="Qrupunuz" id="qr1">
+    <button onclick="profil()" >Profile Elave
+        Et</button>
+        <br><br>
+    <div class="nese" >
+        <h2>Profil</h2>
+        <p id="ad2">Ad:</p>
+        <p id="so2">Soyad:</p>
+        <p id="ix2">Ixtisas:</p>
+        <p id="qr2">Qrup:</p>
+    </div>
+    <script>
+        function profil() {
+            let ad1 = document.getElementById('ad1')
+            let so1 = document.getElementById('so1')
+            let ix1 = document.getElementById('ix1')
+            let qr1 = document.getElementById('qr1')
+            ad2.innerHTML = `Ad:${ad1.value}`
+            so2.innerHTML = `Soyad:${so1.value}`
+            ix2.innerHTML = `Ixtisas:${ix1.value}`
+            qr2.innerHTML = `Qrup:${qr1.value}`
+        };
+        function hesab() {
+            let ilk = document.getElementById('ilk')
+            let son = document.getElementById('son')
+            let op = document.getElementById('op')
+            cavab.innerHTML = eval(ilk.value + op.value + son.value)
+        };
+        function deyis() {
+            let t1 = document.getElementById('t1');
+            let t2 = document.getElementById('t2');
+            let b = t1.value;
+            t1.value = t2.value;
+            t2.value = b;
+        };
+        function ok() {
+            let n1 = document.getElementById('n1');
+            let n2 = document.getElementById('n2');
+            let n3 = document.getElementById('n3');
+            cem1.innerHTML = `Cemi:${Number(n1.value) + Number(n2.value) + Number(n3.value)}`;
+            ortalama.innerHTML = `Ortalama:${(Number(n1.value) + Number(n2.value) + Number(n3.value)) / 3}`;
+            hasil1.innerHTML = `Hasili:${n1.value * n2.value * n3.value}`;
+        };
+        function hesabla() {
+            let en = document.getElementById('en');
+            let uz = document.getElementById('uz');
+            let p = document.getElementById('p');
+            let s = document.getElementById('s');
+            p.innerHTML = `Perimetri:${(Number(en.value) + Number(uz.value)) * 2}`;
+            s.innerHTML = `Sahesi:${en.value * uz.value}`;
+        }
+    </script>
+</body>
+
+</html>
